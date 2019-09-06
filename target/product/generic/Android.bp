@@ -941,7 +941,10 @@ system_image_defaults {
                 "voip-common", // base_system
                 "wificond_compat_symlink_module", // base_system
                 "framework-conscrypt-nsc",
-            ] + select((
+            ] + select(soong_config_variable("grapheneos", "include_updater"), {
+                true: ["Updater"], // media_system
+                default: [],
+            }) + select((
                 release_flag("RELEASE_NATIVE_OMAPI"),
                 release_flag("RELEASE_NATIVE_OMAPI_CUTTLEFISH"),
             ), {
