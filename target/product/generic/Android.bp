@@ -448,7 +448,7 @@ android_filesystem_defaults {
         ///////////////////////////////////////////
         // media_product
         ///////////////////////////////////////////
-        "webview",
+        "TrichromeWebView",
         "preinstalled-packages-media-product.xml",
 
         // AUDIO
