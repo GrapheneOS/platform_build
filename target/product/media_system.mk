@@ -46,6 +46,8 @@ ifeq ($(OFFICIAL_BUILD),true)
     $(call soong_config_set_bool,grapheneos,include_updater,true)
 endif
 
+PRODUCT_PACKAGES += Seedvault
+
 # Allowlist for system packages included in media_system.mk
 PRODUCT_PACKAGES += preinstalled-packages-media-system.xml
 
