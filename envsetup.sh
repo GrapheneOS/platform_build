@@ -451,11 +451,41 @@ function print_lunch_menu()
     echo
 }
 
+function maybe_source_extra_commands() {
+    local product=$1
+    [[ $product = sdk_* || $product = aosp_* ]] && return 0
+
+    local top=$(gettop)
+    local script= candidate
+    if [[ -n "$ZSH_VERSION" ]]; then
+        setopt local_options null_glob
+    fi
+    for candidate in "$top"/vendor/*/"$product"/cmds-for-envsetup.sh; do
+        [[ -f "$candidate" ]] || continue
+        if [[ -n "$script" ]]; then
+            echo "Multiple envsetup scripts for $product: $script and $candidate" >&2
+            return 1
+        fi
+        script=$candidate
+    done
+    [[ -n "$script" ]] || return 0
+
+    [[ -n "${ANDROID_QUIET_BUILD:-}" ]] || {
+        echo "============================================"
+        echo "Commands from $script:"
+        cat "$script"
+        echo "============================================"
+    }
+    source "$script"
+}
+
 function _lunch_meat()
 {
     local product=$1
     local release=$2
     local variant=$3
+
+    maybe_source_extra_commands "$product" "$variant" || return $?
 
     TARGET_PRODUCT=$product \
     TARGET_RELEASE=$release \
@@ -580,7 +610,7 @@ function lunch()
     fi
 
     # Validate the selection and set all the environment stuff
-    _lunch_meat $product $release $variant
+    _lunch_meat "$product" "$release" "$variant" || return $?
 
     _lunch_store_leftovers $product $release $variant
 }
