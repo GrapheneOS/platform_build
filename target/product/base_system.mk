@@ -614,6 +614,7 @@ PRODUCT_PACKAGES_DEBUG := \
     unwind_info \
     unwind_reg_info \
     unwind_symbols \
+    HardeningTestApp \
 
 # LINT.ThenChange(/target/product/generic/Android.bp)
 
