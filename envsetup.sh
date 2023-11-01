@@ -541,8 +541,8 @@ function _lunch_usage()
         echo "Usage: lunch TARGET_PRODUCT [TARGET_RELEASE [TARGET_BUILD_VARIANT]]"
         echo
         echo "  Choose the product, release and variant to use. If not"
-        echo "  supplied, TARGET_RELEASE will be 'trunk_staging' and"
-        echo "  TARGET_BUILD_VARIANT will be 'eng'"
+        echo "  supplied, TARGET_RELEASE will be 'cur' and"
+        echo "  TARGET_BUILD_VARIANT will be 'userdebug'"
         echo
         echo
         echo "Usage: lunch TARGET_PRODUCT-TARGET_RELEASE-TARGET_BUILD_VARIANT"
@@ -606,11 +606,11 @@ function lunch()
         product=$1
         release=$2
         if [[ -z $release ]]; then
-            release=trunk_staging
+            release=cur
         fi
         variant=$3
         if [[ -z $variant ]]; then
-            variant=eng
+            variant=userdebug
         fi
     fi
 

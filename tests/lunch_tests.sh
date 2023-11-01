@@ -13,36 +13,38 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-source $(dirname $0)/../envsetup.sh
-
-unset TARGET_PRODUCT TARGET_BUILD_VARIANT TARGET_PLATFORM_VERSION
+source "$(dirname "$0")/../envsetup.sh"
+set -e
+unset TARGET_PRODUCT TARGET_RELEASE TARGET_BUILD_VARIANT
+product=sdk_phone64_x86_64
 
 function check_lunch
 (
-    echo lunch $1
-    set +e
-    lunch $1 > /dev/null 2> /dev/null
-    set -e
-    [ "$TARGET_PRODUCT" = "$2" ] || ( echo "lunch $1: expected TARGET_PRODUCT='$2', got '$TARGET_PRODUCT'" && exit 1 )
-    [ "$TARGET_BUILD_VARIANT" = "$3" ] || ( echo "lunch $1: expected TARGET_BUILD_VARIANT='$3', got '$TARGET_BUILD_VARIANT'" && exit 1 )
-    [ "$TARGET_PLATFORM_VERSION" = "$4" ] || ( echo "lunch $1: expected TARGET_PLATFORM_VERSION='$4', got '$TARGET_PLATFORM_VERSION'" && exit 1 )
+    local variant=$1
+    shift
+    echo "lunch $*"
+    lunch "$@" >/dev/null
+    [[ $TARGET_PRODUCT == "$product" && $TARGET_RELEASE == cur && $TARGET_BUILD_VARIANT == "$variant" ]]
 )
 
-default_version=$(get_build_var RELEASE_PLATFORM_VERSION)
+function check_invalid_lunch
+(
+    if lunch "$@" >/dev/null 2>&1; then
+        echo "lunch unexpectedly accepted: $*" >&2
+        exit 1
+    fi
+)
 
-# lunch tests
-check_lunch "aosp_arm64"                                "aosp_arm64" "eng"       ""
-check_lunch "aosp_arm64-userdebug"                      "aosp_arm64" "userdebug" ""
-check_lunch "aosp_arm64-userdebug-$default_version"     "aosp_arm64" "userdebug" "$default_version"
-check_lunch "abc"                                       "" "" ""
-check_lunch "aosp_arm64-abc"                            "" "" ""
-check_lunch "aosp_arm64-userdebug-abc"                  "" "" ""
-check_lunch "aosp_arm64-abc-$default_version"             "" "" ""
-check_lunch "abc-userdebug-$default_version"              "" "" ""
-check_lunch "-"                                         "" "" ""
-check_lunch "--"                                        "" "" ""
-check_lunch "-userdebug"                                "" "" ""
-check_lunch "-userdebug-"                               "" "" ""
-check_lunch "-userdebug-$default_version"                 "" "" ""
-check_lunch "aosp_arm64-userdebug-$default_version-"      "" "" ""
-check_lunch "aosp_arm64-userdebug-$default_version-abc"   "" "" ""
+check_lunch userdebug "$product"
+check_lunch userdebug "$product" cur
+check_lunch user "$product" cur user
+check_lunch userdebug "$product-cur-userdebug"
+
+check_invalid_lunch
+check_invalid_lunch abc
+check_invalid_lunch "$product-abc"
+check_invalid_lunch "$product" cur invalid_variant
+check_invalid_lunch "-cur-userdebug"
+check_invalid_lunch "$product--userdebug"
+check_invalid_lunch "$product-cur-"
+check_invalid_lunch "$product-cur-userdebug-extra"
