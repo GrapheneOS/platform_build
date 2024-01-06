@@ -873,6 +873,7 @@ system_image_defaults {
                 "KeyChain", // handheld_system
                 "LiveWallpapersPicker", // generic_system, full_base
                 "LocalTransport", // base_system
+                "LogViewer", // handheld_system
                 "ManagedProvisioning", // handheld_system
                 "MmsService", // handheld_system
                 "MtpService", // handheld_system
