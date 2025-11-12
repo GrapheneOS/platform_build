@@ -163,22 +163,24 @@ endif
 ifeq ($(HOST_OS),linux)
   # Windows host_cross OS is not supported for linux arm64
   ifeq ($(HOST_ARCH),arm64)
-    # pass
-  # Windows has been the default host_cross OS
-  else ifeq (,$(filter-out windows,$(HOST_CROSS_OS)))
+    ifeq ($(HOST_CROSS_OS),windows)
+      HOST_CROSS_OS :=
+    endif
+  else ifeq ($(HOST_CROSS_OS),windows)
     # We can only create static host binaries for Linux, so if static host
     # binaries are requested, turn off Windows cross-builds.
     ifeq ($(BUILD_HOST_static),)
-      HOST_CROSS_OS := windows
       HOST_CROSS_ARCH := x86
       HOST_CROSS_2ND_ARCH := x86_64
       2ND_HOST_CROSS_IS_64_BIT := true
+    else
+      HOST_CROSS_OS :=
     endif
   else ifeq ($(HOST_CROSS_OS),linux_bionic)
     ifeq (,$(HOST_CROSS_ARCH))
       $(error HOST_CROSS_ARCH missing.)
     endif
-  else
+  else ifneq ($(HOST_CROSS_OS),)
     $(error Unsupported HOST_CROSS_OS $(HOST_CROSS_OS))
   endif
 else ifeq ($(HOST_OS),darwin)
