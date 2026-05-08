@@ -758,6 +758,7 @@ system_image_defaults {
     }) + select(product_variable("debuggable"), {
         true: [
             "HardeningTestApp", // base_system
+            "SecurePasteTestSystemApp", // base_system
             "alloctop",
             "adevice_fingerprint",
             "arping",
