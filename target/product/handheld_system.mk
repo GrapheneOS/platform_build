@@ -76,7 +76,6 @@ PRODUCT_PACKAGES += \
     screenrecord \
     SharedStorageBackup \
     SimAppDialog \
-    talkback \
     TeleService \
     Traceur \
     UserDictionaryProvider \
