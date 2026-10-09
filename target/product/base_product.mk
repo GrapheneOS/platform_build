@@ -22,6 +22,7 @@
 #
 # LINT.IfChange
 PRODUCT_PACKAGES += \
+    bootanimation_zip \
     build_flag_product \
     fs_config_dirs_product \
     fs_config_files_product \
