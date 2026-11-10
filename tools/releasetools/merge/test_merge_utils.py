@@ -161,6 +161,7 @@ class MergeUtilsTest(test_utils.ReleaseToolsTestCase):
 
   def test_InferItemList_Vendor(self):
     zip_namelist = [
+        'META/env-for-generate-release.sh',
         'VENDOR/my_vendor_file',
         'ODM/my_odm_file',
         'IMAGES/odm.img',
@@ -187,6 +188,7 @@ class MergeUtilsTest(test_utils.ReleaseToolsTestCase):
         'IMAGES/vendor.img',
         'IMAGES/vendor.map',
         'META/custom_partition_filesystem_config.txt',
+        'META/env-for-generate-release.sh',
         'META/kernel_configs.txt',
         'META/kernel_version.txt',
         'META/odm_filesystem_config.txt',

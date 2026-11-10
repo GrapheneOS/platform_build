@@ -235,6 +235,7 @@ def InferItemList(input_namelist, framework):
     ])
   else:  # vendor
     item_set.update([
+        'META/env-for-generate-release.sh',
         'META/kernel_configs.txt',
         'META/kernel_version.txt',
         'META/otakeys.txt',

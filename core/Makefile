@@ -6811,6 +6811,11 @@ $(BUILT_TARGET_FILES_DIR): PRIVATE_OTA_TOOLS := $(built_ota_tools)
 tool_extension := $(wildcard $(tool_extensions)/releasetools.py)
 $(BUILT_TARGET_FILES_DIR): PRIVATE_TOOL_EXTENSION := $(tool_extension)
 
+# Variables for script/generate-release.sh and script/generate-delta.sh
+ifdef TARGET_GENERATE_RELEASE_ENV_FILE
+$(BUILT_TARGET_FILES_DIR): $(TARGET_GENERATE_RELEASE_ENV_FILE)
+endif
+
 updater_dep :=
 ifeq ($(AB_OTA_UPDATER),true)
 updater_dep += system/update_engine/update_engine.conf
@@ -7393,6 +7398,9 @@ endif
 	$(hide) cp $(APEX_KEYS_FILE) $(zip_root)/META/apexkeys.txt
 ifneq ($(tool_extension),)
 	$(hide) cp $(PRIVATE_TOOL_EXTENSION) $(zip_root)/META/
+endif
+ifdef TARGET_GENERATE_RELEASE_ENV_FILE
+	$(hide) cp $(TARGET_GENERATE_RELEASE_ENV_FILE) $(zip_root)/META/env-for-generate-release.sh
 endif
 	$(hide) echo "$(PRODUCT_OTA_PUBLIC_KEYS)" > $(zip_root)/META/otakeys.txt
 	$(hide) cp $(SELINUX_FC) $(zip_root)/META/file_contexts.bin
