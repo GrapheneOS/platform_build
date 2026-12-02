@@ -122,6 +122,7 @@ cc_genrule {
         ":apexd_host",
         ":apexer",
         ":append2simg",
+        ":avb_openssl_for_otatools",
         ":avbtool",
         ":blk_alloc_to_base_fs",
         ":brotli",
