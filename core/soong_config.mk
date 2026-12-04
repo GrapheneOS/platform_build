@@ -501,6 +501,10 @@ $(call add_json_map, PartitionVarsForSoongMigrationOnlyDoNotUse)
   $(call add_json_list, AbOtaBootloaderPartitions, $(AB_OTA_BOOTLOADER_PARTITIONS))
   $(call add_json_str, BoardRadioImagePath, $(BOARD_RADIO_IMAGE_PATH))
   $(call add_json_str, BoardPrebuiltTzswImagePath, $(BOARD_PREBUILT_TZSW_IMAGE_PATH))
+  $(call add_json_list, RadioFiles, $(TARGET_RADIO_FILES))
+
+  # Variables for script/generate-release.sh and script/generate-delta.sh
+  $(call add_json_str, GenerateReleaseEnvFile, $(TARGET_GENERATE_RELEASE_ENV_FILE))
 
   # pvmfw
   $(call add_json_bool, BoardUsesPvmfwImage, $(BOARD_USES_PVMFWIMAGE))
